@@ -6515,7 +6515,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve3) {
+function isRecursive(inst, stack, resolve4) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -6525,7 +6525,7 @@ function isRecursive(inst, stack, resolve3) {
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve3);
+      const answer = isRecursive(child, stack, resolve4);
       if (answer > result)
         result = answer;
     }
@@ -6536,7 +6536,7 @@ function isRecursive(inst, stack, resolve3) {
       const desc = Object.getOwnPropertyDescriptor(sh, key2);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve3) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -6600,7 +6600,7 @@ function isRecursive(inst, stack, resolve3) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve3 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve4 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -14339,14 +14339,14 @@ function inputRequiredRoundsExceededMessage(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
 }
 function sleep(ms, signal) {
-  return new Promise((resolve3, reject) => {
+  return new Promise((resolve4, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof SdkError ? signal.reason : new SdkError(SdkErrorCode.RequestTimeout, String(signal.reason)));
       return;
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
-      resolve3();
+      resolve4();
     }, ms);
     const onAbort = () => {
       clearTimeout(timer);
@@ -15185,7 +15185,7 @@ var Protocol = class {
     const flowStartedAt = Date.now();
     let onAbort;
     let cleanupMessageId;
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       const earlyReject = (error3) => {
         reject(error3);
       };
@@ -15254,7 +15254,7 @@ var Protocol = class {
         }
         if (decoded.kind === "invalid") return reject(decoded.error);
         if (decoded.kind === "input_required") {
-          if (options?.allowInputRequired === true) return resolve3(manualInputRequiredValue(decoded));
+          if (options?.allowInputRequired === true) return resolve4(manualInputRequiredValue(decoded));
           const flow = {
             codec,
             request,
@@ -15266,11 +15266,11 @@ var Protocol = class {
               params
             }, resultSchema, legOptions)
           };
-          return resolve3(this._resolveNonCompleteResult(decoded, flow));
+          return resolve4(this._resolveNonCompleteResult(decoded, flow));
         }
         const result = decoded.result;
         validateStandardSchema(resultSchema, result).then((parseResult) => {
-          if (parseResult.success) resolve3(parseResult.data);
+          if (parseResult.success) resolve4(parseResult.data);
           else reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
         }, reject);
       });
@@ -18504,7 +18504,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
     const schOrFunc = root.refs[ref];
     if (schOrFunc) return schOrFunc;
-    let _sch = resolve3.call(this, root, ref);
+    let _sch = resolve4.call(this, root, ref);
     if (_sch === void 0) {
       const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
       const { schemaId } = this.opts;
@@ -18530,7 +18530,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
   function sameSchemaEnv(s1, s2) {
     return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
   }
-  function resolve3(root, ref) {
+  function resolve4(root, ref) {
     let sch;
     while (typeof (sch = this.refs[ref]) == "string") ref = sch;
     return sch || this.schemas[ref] || resolveSchema.call(this, root, ref);
@@ -18980,7 +18980,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (typeof uri === "object") uri = parse2(serialize(uri, options), options);
     return uri;
   }
-  function resolve3(baseURI, relativeURI, options) {
+  function resolve4(baseURI, relativeURI, options) {
     const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
     const resolved = resolveComponent(parse2(baseURI, schemelessOptions), parse2(relativeURI, schemelessOptions), schemelessOptions, true);
     schemelessOptions.skipEscape = true;
@@ -19154,7 +19154,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const fastUri = {
     SCHEMES,
     normalize,
-    resolve: resolve3,
+    resolve: resolve4,
     resolveComponent,
     equal,
     serialize,
@@ -25349,14 +25349,14 @@ var ProbeWindow = class ProbeWindow2 {
   */
   async exchange(buildRequest, timeoutMs) {
     const id = `server-discover-probe-${++this._probeCounter}`;
-    return new Promise((resolve3) => {
+    return new Promise((resolve4) => {
       let settled = false;
       const settle2 = (reply) => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
         if (this._pending?.id === id) this._pending = void 0;
-        resolve3(reply);
+        resolve4(reply);
       };
       const timer = setTimeout(() => settle2({ kind: "timeout" }), timeoutMs);
       this._pending = {
@@ -26562,13 +26562,13 @@ var Client = class extends Protocol {
     let onCallerAbort;
     let resolveOpening;
     let rejectOpening;
-    const opening = new Promise((resolve3, reject) => {
-      resolveOpening = resolve3;
+    const opening = new Promise((resolve4, reject) => {
+      resolveOpening = resolve4;
       rejectOpening = reject;
     });
     let resolveClosed;
-    const closed = new Promise((resolve3) => {
-      resolveClosed = resolve3;
+    const closed = new Promise((resolve4) => {
+      resolveClosed = resolve4;
     });
     const settle2 = (outcome) => {
       if (state === "closed") return;
@@ -27391,7 +27391,7 @@ var SSEClientTransport = class {
   _startOrAuth() {
     const eventSourceFetch = this._eventSourceInit?.fetch;
     const fetchImpl = eventSourceFetch ? this._dpop?.(eventSourceFetch) ?? eventSourceFetch : this._fetch ?? fetch;
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       this._eventSource = new EventSource(this._url.href, {
         ...this._eventSourceInit,
         fetch: async (url2, init) => {
@@ -27423,7 +27423,7 @@ var SSEClientTransport = class {
               response,
               serverUrl: this._url,
               fetchFn: this._fetchWithInit
-            }).then(() => this._startOrAuth().then(resolve3, reject), (error$2) => {
+            }).then(() => this._startOrAuth().then(resolve4, reject), (error$2) => {
               markAuthSeamEscape(error$2);
               this.onerror?.(error$2);
               reject(error$2);
@@ -27452,7 +27452,7 @@ var SSEClientTransport = class {
           this.close();
           return;
         }
-        resolve3();
+        resolve4();
       });
       this._eventSource.onmessage = (event) => {
         const messageEvent = event;
@@ -28130,9 +28130,9 @@ function fromJsonSchema2(schema, validator) {
 
 // src/connect.mjs
 import { emitKeypressEvents } from "node:readline";
-import { createInterface } from "node:readline/promises";
-import { dirname as dirname3, resolve as resolve2 } from "node:path";
-import { mkdir as mkdir3 } from "node:fs/promises";
+import { createInterface as createInterface2 } from "node:readline/promises";
+import { dirname as dirname4, resolve as resolve3 } from "node:path";
+import { mkdir as mkdir4, realpath as realpath2 } from "node:fs/promises";
 
 // src/oauth-authorize.mjs
 import { execFile as execFile2 } from "node:child_process";
@@ -28263,6 +28263,31 @@ function validateProfile(environment, connection, scope) {
     refreshState: connection.refreshState,
     tokens: Object.freeze({ access_token: tokens.access_token, refresh_token: tokens.refresh_token, token_type: "Bearer", expires_at: tokens.expires_at, ...tokens.scope === void 0 ? {} : { scope: tokens.scope } })
   });
+}
+async function readConnection(environment = defaultEnvironment, scope) {
+  environment = environmentName(environment);
+  let raw;
+  try {
+    raw = await readFile(connectionPath(environment, scope), "utf8");
+  } catch (error3) {
+    if (error3.code === "ENOENT") return null;
+    throw failure2("CONNECTION_UNREADABLE", "Cannot read the LatCraft connection. Check your account file permissions.");
+  }
+  let connection;
+  try {
+    connection = JSON.parse(raw);
+  } catch {
+    throw failure2("INVALID_CONNECTION", "The saved LatCraft connection is invalid. Run latcraft connect again.");
+  }
+  if (scope) {
+    const expected = profileScope(scope);
+    if (connection.schemaVersion !== 2 || connection.environment !== environment || connection.client !== expected.client || connection.profile !== expected.profile) throw failure2("INVALID_CONNECTION", "The saved connection does not match this Agent profile.");
+    return validateProfile(environment, connection, scope);
+  }
+  if (connection.schemaVersion !== 1 || connection.environment !== environment) {
+    throw failure2("INVALID_CONNECTION", "The saved LatCraft connection does not match this environment. Run latcraft connect again.");
+  }
+  return validate2(environment, connection);
 }
 async function privateAccess(path, directory = false) {
   if (process.platform !== "win32") {
@@ -28422,8 +28447,8 @@ async function authorize({ environment, signal, openBrowser = launchBrowser, fet
   const state = randomBytes(32).toString("base64url");
   const clientInformation = { client_id: "latcraft-client" };
   let redirectUri, finish, reject, accepted = false;
-  const callback = new Promise((resolve3, fail) => {
-    finish = resolve3;
+  const callback = new Promise((resolve4, fail) => {
+    finish = resolve4;
     reject = fail;
   });
   callback.catch(() => {
@@ -28455,9 +28480,9 @@ async function authorize({ environment, signal, openBrowser = launchBrowser, fet
   lifetime.addEventListener("abort", abort, { once: true });
   try {
     lifetime.throwIfAborted();
-    await new Promise((resolve3, fail) => {
+    await new Promise((resolve4, fail) => {
       server.once("error", fail);
-      server.listen(0, "127.0.0.1", resolve3);
+      server.listen(0, "127.0.0.1", resolve4);
     });
     redirectUri = "http://127.0.0.1:" + server.address().port + "/latcraft/oauth/callback";
     const { authorizationUrl, codeVerifier } = await startAuthorization(issuer, {
@@ -28497,7 +28522,7 @@ async function authorize({ environment, signal, openBrowser = launchBrowser, fet
   } finally {
     lifetime.removeEventListener("abort", abort);
     server.closeAllConnections();
-    await new Promise((resolve3) => server.close(resolve3));
+    await new Promise((resolve4) => server.close(resolve4));
   }
 }
 
@@ -28560,6 +28585,7 @@ var package_default = {
     node: ">=22"
   },
   bin: {
+    "latcraft-client": "dist/latcraft.mjs",
     "latcraft-mcp": "dist/latcraft-mcp.mjs",
     latcraft: "dist/latcraft.mjs"
   },
@@ -28587,11 +28613,244 @@ var package_default = {
   }
 };
 
+// src/installer.mjs
+import { spawn } from "node:child_process";
+import { createHash as createHash2, randomUUID as randomUUID4 } from "node:crypto";
+import { cp, lstat, mkdir as mkdir3, mkdtemp, readFile as readFile4, rename as rename3, rm as rm2, writeFile as writeFile3 } from "node:fs/promises";
+import { homedir as homedir2 } from "node:os";
+import { dirname as dirname3, join as join4, resolve as resolve2 } from "node:path";
+import { createInterface } from "node:readline/promises";
+import { fileURLToPath } from "node:url";
+
+// distribution.mjs
+var hosts = [
+  ["latcraft", ".codebuddy-plugin/plugin.json", ".mcp.json", "CODEBUDDY_PLUGIN_ROOT"],
+  ["latcraft-codex", "plugin.json", "mcp.json", "PLUGIN_ROOT"],
+  ["latcraft-claude-code", ".claude-plugin/plugin.json", ".mcp.json", "CLAUDE_PLUGIN_ROOT"],
+  ["latcraft-cursor", ".cursor-plugin/plugin.json", "mcp.json", "CURSOR_PLUGIN_ROOT"],
+  ["latcraft-antigravity", "plugin.json", "mcp_config.json", "PLUGIN_ROOT"]
+];
+var sharedFiles = ["bin/latcraft.mjs", "bin/latcraft-mcp.mjs", "skills/latcraft-workbench/SKILL.md", "assets/icon.svg", "LICENSE", "THIRD-PARTY-NOTICES.txt"];
+var markets = [
+  [".codebuddy-plugin/marketplace.json", "latcraft"],
+  [".agents/plugins/marketplace.json", "latcraft-codex"],
+  [".claude-plugin/marketplace.json", "latcraft-claude-code"],
+  [".cursor-plugin/marketplace.json", "latcraft-cursor"]
+];
+var releaseFiles = ["LICENSE", ...markets.map(([path]) => path), ...hosts.flatMap(([folder, manifest, mcp]) => [manifest, mcp, ...sharedFiles].map((path) => "plugins/" + folder + "/" + path))];
+
+// src/installer.mjs
+var clients = Object.freeze({
+  workbuddy: "WorkBuddy",
+  codex: "Codex",
+  "claude-code": "Claude Code",
+  cursor: "Cursor",
+  antigravity: "Antigravity",
+  dsh: "DSH"
+});
+var problem3 = (code, message2) => Object.assign(new LatCraftError(message2), { code });
+function validateClient(client) {
+  if (!Object.hasOwn(clients, client)) throw problem3("INVALID_CLIENT", "\u8BF7\u9009\u62E9 WorkBuddy\u3001Codex\u3001Claude Code\u3001Cursor\u3001Antigravity \u6216 DSH\u3002");
+  return client;
+}
+function installationRoot(environment) {
+  return join4(dirname3(dirname3(connectionPath(environment))), "installations", environmentName(environment));
+}
+async function question(message2, { input = process.stdin, output = process.stdout, signal } = {}) {
+  if (!input.isTTY || !output.isTTY) throw problem3("TTY_REQUIRED", "\u8BF7\u5728\u53EF\u8F93\u5165\u7684\u7EC8\u7AEF\u6267\u884C\u6B64\u547D\u4EE4\uFF1BAI \u540E\u53F0\u7EC8\u7AEF\u4E0D\u80FD\u63A5\u6536\u8F93\u5165\u3002\u53EF\u7528 --client \u6307\u5B9A\u5BA2\u6237\u7AEF\u3002");
+  const terminal = createInterface({ input, output });
+  try {
+    return (await terminal.question(message2, { signal })).trim();
+  } finally {
+    terminal.close();
+  }
+}
+async function selectClient(client, environment, io = {}) {
+  if (client) return validateClient(client);
+  let previous;
+  try {
+    previous = JSON.parse(await readFile4(join4(io.installRoot ?? installationRoot(environment), "last-client.json"), "utf8")).client;
+  } catch (failure3) {
+    if (failure3.code !== "ENOENT") throw problem3("INVALID_INSTALLATION", "\u65E0\u6CD5\u8BFB\u53D6\u4E0A\u6B21\u9009\u62E9\u7684\u5BA2\u6237\u7AEF\uFF0C\u8BF7\u901A\u8FC7 --client \u6307\u5B9A\u3002");
+  }
+  if (previous && Object.hasOwn(clients, previous)) {
+    ;
+    (io.output ?? process.stdout).write("\u5BA2\u6237\u7AEF\uFF1A" + clients[previous] + "\uFF08\u5207\u6362\u53EF\u4F7F\u7528 --client\uFF09\n");
+    return previous;
+  }
+  return pickClient(io);
+}
+async function pickClient(io = {}) {
+  const keys = Object.keys(clients);
+  const answer = await (io.question ?? question)("\u9009\u62E9\u5BA2\u6237\u7AEF\uFF1A\n" + keys.map((key2, i) => `${i + 1}. ${clients[key2]}`).join("\n") + "\n\u8F93\u5165\u7F16\u53F7\uFF1A", io);
+  const client = keys[Number(answer) - 1];
+  return validateClient(client);
+}
+async function atomicWrite(path, value) {
+  await mkdir3(dirname3(path), { recursive: true });
+  const temporary = path + "." + randomUUID4() + ".tmp";
+  await writeFile3(temporary, value);
+  await rename3(temporary, path);
+}
+async function packageRoot(start = dirname3(fileURLToPath(import.meta.url))) {
+  for (let path = start; ; path = dirname3(path)) {
+    try {
+      const manifest = JSON.parse(await readFile4(join4(path, "package.json"), "utf8"));
+      if (manifest.name === "@tokenlat/latcraft-client") {
+        await readFile4(join4(path, ".agents/plugins/marketplace.json"));
+        return path;
+      }
+    } catch (failure3) {
+      if (!["ENOENT", "ENOTDIR"].includes(failure3.code)) throw failure3;
+    }
+    if (dirname3(path) === path) throw problem3("PACKAGE_REQUIRED", "\u8BF7\u4F7F\u7528 npx @tokenlat/latcraft-client@beta install \u5B89\u88C5\u5B8C\u6574\u63D2\u4EF6\u5305\u3002");
+  }
+}
+async function runCommand(command, args, { capture = false } = {}) {
+  return await new Promise((done, fail) => {
+    const quote = (value) => "'" + value.replaceAll("'", "''") + "'";
+    const launch = process.platform === "win32" ? ["powershell.exe", ["-NoLogo", "-NoProfile", "-Command", "$ErrorActionPreference = 'Stop'; & " + [command, ...args].map(quote).join(" ") + "; if ($LASTEXITCODE) { exit $LASTEXITCODE }"]] : [command, args];
+    let text = "";
+    const child = spawn(...launch, { stdio: capture ? ["inherit", "pipe", "inherit"] : "inherit", windowsHide: true, shell: false });
+    if (capture) child.stdout.on("data", (data) => {
+      text += data;
+    });
+    child.once("error", () => fail(problem3("HOST_COMMAND_FAILED", `\u65E0\u6CD5\u542F\u52A8 ${command}\u3002\u8BF7\u5148\u5B89\u88C5\u8BE5\u5BA2\u6237\u7AEF\u7684\u5B98\u65B9 CLI \u5E76\u786E\u4FDD\u7EC8\u7AEF\u80FD\u8FD0\u884C\u5B83\u3002`)));
+    child.once("exit", (code) => code === 0 ? done(text) : fail(problem3("HOST_COMMAND_FAILED", `${command} \u672A\u5B8C\u6210\u5B89\u88C5\uFF08\u9000\u51FA\u7801 ${code}\uFF09\uFF0C\u4FDD\u7559\u539F\u8FDE\u63A5\u3002`)));
+  });
+}
+async function rejectLinkedPath(target) {
+  for (let path = resolve2(target); ; path = dirname3(path)) {
+    try {
+      if ((await lstat(path)).isSymbolicLink()) throw problem3("UNSAFE_INSTALL_PATH", "\u63D2\u4EF6\u76EE\u5F55\u5305\u542B\u7B26\u53F7\u94FE\u63A5\uFF0C\u8BF7\u5148\u901A\u8FC7\u5BA2\u6237\u7AEF\u6574\u7406\u5DF2\u6709\u5B89\u88C5\u3002");
+    } catch (failure3) {
+      if (failure3.code !== "ENOENT") throw failure3;
+    }
+    if (dirname3(path) === path) break;
+  }
+}
+async function localPlugin(source, folder, target) {
+  await rejectLinkedPath(target);
+  const manifestFile = folder === "latcraft-cursor" ? ".cursor-plugin/plugin.json" : "plugin.json";
+  let existed = false;
+  try {
+    const old = JSON.parse(await readFile4(join4(target, manifestFile), "utf8"));
+    if (old.name !== "latcraft" || old.author?.name !== "TokenLat") throw problem3("INSTALL_CONFLICT", "\u76EE\u6807\u76EE\u5F55\u5DF2\u6709\u5176\u4ED6\u63D2\u4EF6\uFF0C\u8BF7\u901A\u8FC7\u5BA2\u6237\u7AEF\u5904\u7406\u540E\u91CD\u8BD5\u3002");
+    existed = true;
+  } catch (failure3) {
+    if (failure3.code !== "ENOENT") throw failure3;
+    try {
+      await lstat(target);
+      throw problem3("INSTALL_CONFLICT", "\u76EE\u6807\u76EE\u5F55\u5DF2\u5B58\u5728\u4F46\u4E0D\u662F\u5B8C\u6574\u7684 LatCraft \u63D2\u4EF6\uFF0C\u8BF7\u5148\u68C0\u67E5\u8BE5\u76EE\u5F55\u3002");
+    } catch (missing) {
+      if (missing.code !== "ENOENT") throw missing;
+    }
+  }
+  const files = releaseFiles.filter((file) => file.startsWith("plugins/" + folder + "/"));
+  for (const file of files) await rejectLinkedPath(join4(target, file.slice(("plugins/" + folder + "/").length)));
+  const parent = dirname3(dirname3(target));
+  await mkdir3(parent, { recursive: true });
+  const stage = await mkdtemp(join4(parent, ".latcraft-stage-"));
+  const backup = join4(parent, ".latcraft-previous-" + randomUUID4());
+  try {
+    if (existed) await cp(target, stage, { recursive: true, dereference: false, verbatimSymlinks: true });
+    for (const file of files) {
+      const relative = file.slice(("plugins/" + folder + "/").length);
+      await atomicWrite(join4(stage, relative), await readFile4(join4(source, file)));
+    }
+    await mkdir3(dirname3(target), { recursive: true });
+    if (existed) await rename3(target, backup);
+    try {
+      await rename3(stage, target);
+    } catch (failure3) {
+      if (existed) await rename3(backup, target);
+      throw failure3;
+    }
+    if (existed && dirname3(backup) === parent) await rm2(backup, { recursive: true, force: true });
+  } finally {
+    if (dirname3(stage) === parent) await rm2(stage, { recursive: true, force: true });
+  }
+}
+async function install(environment, options = {}) {
+  environment = environmentName(environment);
+  const output = options.output ?? process.stdout;
+  const ask = options.question ?? question;
+  const client = options.client ? validateClient(options.client) : await pickClient(options);
+  if (client === "dsh") {
+    output.write("\u5728 DSH \u2192 \u63D2\u4EF6 \u2192 \u6DFB\u52A0\u63D2\u4EF6\u4E2D\u586B\u5199\uFF1A\n" + (environment === "test" ? "@tokenlat/dsh-latcraft@beta" : "@tokenlat/dsh-latcraft") + "\n\u5B89\u88C5\u5E76\u542F\u7528\u540E\uFF0C\u5728 LatCraft \u4E2D\u767B\u5F55\u6216\u586B\u5199 Token\u3002DSH 0.2.2 \u4F7F\u7528 Token\u3002\n");
+    return { client, installed: false, native: true };
+  }
+  const source = options.packageRoot ?? await packageRoot();
+  const metadata = JSON.parse(await readFile4(join4(source, "release-info.json"), "utf8"));
+  if (metadata.environment !== environment) throw problem3("ENVIRONMENT_MISMATCH", "\u5B89\u88C5\u5305\u4E0E\u6240\u9009\u73AF\u5883\u4E0D\u4E00\u81F4\uFF0C\u8BF7\u4F7F\u7528\u5BF9\u5E94\u73AF\u5883\u7684\u5236\u54C1\u3002");
+  const root = options.installRoot ?? installationRoot(environment);
+  const run2 = options.run ?? runCommand;
+  let claudeMarket;
+  if (client === "claude-code") {
+    const markets2 = JSON.parse(await run2("claude", ["plugin", "marketplace", "list", "--json"], { capture: true }));
+    claudeMarket = markets2.find((market) => market.name === "latcraft");
+    if (claudeMarket && (claudeMarket.source !== "directory" || resolve2(claudeMarket.path) !== resolve2(root))) {
+      throw problem3("MARKETPLACE_MIGRATION", "Claude Code \u7684 latcraft \u5E02\u573A\u4ECD\u6307\u5411\u65E7\u6765\u6E90\u3002\u8BF7\u5728 /plugin \u4E2D\u79FB\u9664\u65E7 LatCraft \u5E02\u573A\u540E\u91CD\u65B0\u8FD0\u884C\u5B89\u88C5\u547D\u4EE4\uFF1BLatCraft \u767B\u5F55\u4FDD\u7559\u3002\u65B0\u5E02\u573A\u76EE\u5F55\uFF1A" + root);
+    }
+  }
+  const bytes = await Promise.all(releaseFiles.map(async (file) => [file, await readFile4(join4(source, file))]));
+  const digest2 = createHash2("sha256").update(JSON.stringify(metadata));
+  for (const [file, content] of bytes) digest2.update(file).update(content);
+  const release = join4("releases", digest2.digest("hex"));
+  const destination = join4(root, release);
+  try {
+    await lstat(destination);
+  } catch (failure3) {
+    if (failure3.code !== "ENOENT") throw failure3;
+    await mkdir3(dirname3(destination), { recursive: true });
+    const stage = await mkdtemp(join4(dirname3(destination), ".stage-"));
+    try {
+      for (const [file, content] of bytes) {
+        await mkdir3(dirname3(join4(stage, file)), { recursive: true });
+        await writeFile3(join4(stage, file), content);
+      }
+      await rename3(stage, destination);
+    } finally {
+      if (dirname3(stage) === dirname3(destination)) await rm2(stage, { recursive: true, force: true });
+    }
+  }
+  const marketFile = { codex: ".agents/plugins/marketplace.json", workbuddy: ".codebuddy-plugin/marketplace.json", "claude-code": ".claude-plugin/marketplace.json" }[client];
+  if (marketFile) {
+    const file = marketFile;
+    const market = JSON.parse(await readFile4(join4(source, file), "utf8"));
+    for (const plugin of market.plugins) plugin.source = "./" + release.replaceAll("\\", "/") + "/" + plugin.source.slice(2);
+    await atomicWrite(join4(root, file), JSON.stringify(market, null, 2) + "\n");
+  }
+  if (client === "codex") {
+    await run2("codex", ["plugin", "marketplace", "add", root]);
+    await run2("codex", ["plugin", "add", "latcraft@latcraft"]);
+  } else if (client === "claude-code") {
+    if (claudeMarket) await run2("claude", ["plugin", "marketplace", "update", "latcraft"]);
+    else await run2("claude", ["plugin", "marketplace", "add", root]);
+    await run2("claude", ["plugin", "install", "latcraft@latcraft"]);
+    await run2("claude", ["plugin", "update", "latcraft@latcraft"]);
+  } else if (client === "workbuddy") {
+    output.write("\u5957\u4EF6\u5DF2\u51C6\u5907\u597D\u3002\u6253\u5F00 WorkBuddy \u2192 \u4E13\u5BB6\xB7\u6280\u80FD\xB7\u8FDE\u63A5\u5668 \u2192 \u6280\u80FD \u2192 \u5957\u4EF6 \u2192 \u6DFB\u52A0\u5E02\u573A\uFF0C\u9009\u62E9\uFF1A\n" + root + "\n\u5B89\u88C5 latcraft\u3002\u5DF2\u6709\u5E02\u573A\u4EC5\u5728\u6765\u6E90\u4E3A\u4E0A\u9762\u76EE\u5F55\u65F6\u5237\u65B0\u66F4\u65B0\uFF1B\u5982\u679C\u4ECD\u6307\u5411\u65E7\u4E0B\u8F7D\u76EE\u5F55\uFF0C\u8BF7\u901A\u8FC7\u5BBF\u4E3B\u79FB\u9664\u65E7 LatCraft \u5E02\u573A\u5E76\u6DFB\u52A0\u6B64\u76EE\u5F55\u3002\u6838\u5BF9\u63D2\u4EF6\u7248\u672C\uFF1A" + metadata.version + "\u3002\n");
+    const answer = await ask("\u5B8C\u6210\u5B89\u88C5\u540E\u6309\u56DE\u8F66\u7EE7\u7EED\u8FDE\u63A5\uFF1B\u8F93\u5165 q \u6682\u505C\uFF1A", options);
+    if (answer !== "") return { client, installed: false, root };
+  } else if (client === "cursor") {
+    await localPlugin(join4(root, release), "latcraft-cursor", join4(options.home ?? homedir2(), ".cursor/plugins/local/latcraft"));
+  } else {
+    const answer = await ask("Antigravity\uFF1A1 App / IDE\uFF08\u9ED8\u8BA4\uFF09 / 2 CLI\uFF1A", options);
+    if (answer === "2") await run2("agy", ["plugin", "install", join4(root, release, "plugins/latcraft-antigravity")]);
+    else if (answer === "" || answer === "1") await localPlugin(join4(root, release), "latcraft-antigravity", join4(options.home ?? homedir2(), ".gemini/config/plugins/latcraft"));
+    else throw problem3("CANCELLED", "\u5DF2\u53D6\u6D88\uFF0C\u539F\u8FDE\u63A5\u4FDD\u6301\u4E0D\u53D8\u3002");
+  }
+  await atomicWrite(join4(root, "last-client.json"), JSON.stringify({ client }) + "\n");
+  output.write(clients[client] + " \u7684 LatCraft \u63D2\u4EF6\u5B89\u88C5\u6B65\u9AA4\u5DF2\u5B8C\u6210\u3002\n");
+  return { client, installed: true, root };
+}
+
 // src/connect.mjs
 var error2 = (code, message2) => Object.assign(new LatCraftError(message2), { code });
 async function readSecret(input = process.stdin, output = process.stdout) {
   if (!input.isTTY || !output.isTTY || typeof input.setRawMode !== "function") {
-    throw error2("TTY_REQUIRED", "\u8BF7\u5728\u7EC8\u7AEF\u8FD0\u884C latcraft connect\uFF0C\u7136\u540E\u7C98\u8D34 Agent Token\u3002\u4E0D\u8981\u628A Token \u653E\u8FDB\u547D\u4EE4\u53C2\u6570\u3002");
+    throw error2("TTY_REQUIRED", "\u8BF7\u5728\u53EF\u8F93\u5165\u7684\u7EC8\u7AEF\u8FD0\u884C npx @tokenlat/latcraft-client@beta login --token\uFF0C\u7136\u540E\u7C98\u8D34 Agent Token\u3002\u4E0D\u8981\u628A Token \u653E\u8FDB\u547D\u4EE4\u53C2\u6570\u6216\u804A\u5929\u3002");
   }
   emitKeypressEvents(input);
   const wasRaw = Boolean(input.isRaw);
@@ -28599,14 +28858,14 @@ async function readSecret(input = process.stdin, output = process.stdout) {
   input.resume();
   output.write("Agent Token\uFF08\u8F93\u5165\u5DF2\u9690\u85CF\uFF09\uFF1A");
   try {
-    return await new Promise((resolve3, reject) => {
+    return await new Promise((resolve4, reject) => {
       let value = "";
       const finish = (result, failure3) => {
         input.removeListener("keypress", keypress);
         input.removeListener("end", closed);
         input.removeListener("error", closed);
         if (failure3) reject(failure3);
-        else resolve3(result);
+        else resolve4(result);
       };
       const closed = () => finish(void 0, error2("CANCELLED", "\u5DF2\u53D6\u6D88\uFF0C\u539F\u8FDE\u63A5\u4FDD\u6301\u4E0D\u53D8\u3002"));
       const keypress = (text = "", key2 = {}) => {
@@ -28660,7 +28919,7 @@ async function verifyConnection(connection) {
 }
 async function chooseAuth(input, output, signal) {
   if (!input.isTTY || !output.isTTY) throw error2("TTY_REQUIRED", "\u8BF7\u9009\u62E9\u8FDE\u63A5\u65B9\u5F0F\uFF1Alatcraft connect --auth oauth\uFF0C\u6216\u5728\u7EC8\u7AEF\u7528 --auth token \u8F93\u5165 Token\u3002");
-  const terminal = createInterface({ input, output });
+  const terminal = createInterface2({ input, output });
   try {
     const answer = (await terminal.question("\u8FDE\u63A5\u65B9\u5F0F\uFF1A1 \u6D4F\u89C8\u5668\u767B\u5F55\uFF08\u63A8\u8350\uFF09 / 2 Agent Token\uFF0C\u56DE\u8F66\u9009\u62E9 1\uFF1A", { signal })).trim();
     if (answer === "" || answer === "1") return "oauth";
@@ -28703,15 +28962,15 @@ async function connect(environment = defaultEnvironment, {
     if (cause instanceof AccessDenied) throw error2("ACCESS_DENIED", "\u6B64\u8FDE\u63A5\u6CA1\u6709\u8BBF\u95EE\u6743\u9650\u3002\u539F\u8FDE\u63A5\u4FDD\u6301\u4E0D\u53D8\u3002");
     throw error2("SERVICE_UNAVAILABLE", "\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\u5DE5\u574A\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002\u539F\u8FDE\u63A5\u4FDD\u6301\u4E0D\u53D8\u3002");
   }
-  await mkdir3(dirname3(path), { recursive: true, mode: 448 });
+  await mkdir4(dirname4(path), { recursive: true, mode: 448 });
   await withCredentialLock(path, signal, () => writeConnection(environment, connection, scope));
   output.write("LatCraft \u5DF2\u8FDE\u63A5\uFF0C\u53EF\u5728\u65B0\u5BF9\u8BDD\u4E2D\u4F7F\u7528\u3002\n");
 }
 async function configureFiles(action, directory, environment, { input = process.stdin, output = process.stdout } = {}) {
   environment = environmentName(environment);
   if (!input.isTTY || !output.isTTY) throw error2("TTY_REQUIRED", "\u8BF7\u5728\u81EA\u5DF1\u7684\u7EC8\u7AEF\u8FD0\u884C\u6587\u4EF6\u5939\u6388\u6743\u547D\u4EE4\u3002");
-  const path = resolve2(directory);
-  const terminal = createInterface({ input, output });
+  const path = resolve3(directory);
+  const terminal = createInterface2({ input, output });
   try {
     const answer = await terminal.question((action === "allow" ? "\u5141\u8BB8 LatCraft \u8BFB\u53D6\u5E76\u4E0A\u4F20\u8FD9\u4E2A\u6587\u4EF6\u5939\u4E2D\u7684\u6587\u4EF6\uFF1F" : "\u64A4\u9500\u8FD9\u4E2A\u6587\u4EF6\u5939\u7684\u4E0A\u4F20\u6743\u9650\uFF1F") + "\n" + path + "\n\u73AF\u5883\uFF1A" + environment + "\n\u8F93\u5165 y \u786E\u8BA4\uFF1A");
     if (answer.trim().toLowerCase() !== "y") {
@@ -28726,24 +28985,53 @@ async function configureFiles(action, directory, environment, { input = process.
   }
 }
 async function main(argv, io = {}) {
+  const help = "latcraft install [--client codex] [--skip-login]\nlatcraft login [--client codex]\nlatcraft login --token [--client codex]\nlatcraft files allow <folder>\nlatcraft files revoke <folder>\n\u9AD8\u7EA7\uFF1A--environment test|production\uFF1Bconnect --auth oauth|token \u4FDD\u6301\u517C\u5BB9\u3002\n";
   let args;
   try {
-    args = parseArgs({ args: argv, allowPositionals: true, options: { environment: { type: "string", default: defaultEnvironment }, help: { type: "boolean" }, auth: { type: "string" }, client: { type: "string" }, profile: { type: "string" } } });
+    args = parseArgs({ args: argv, allowPositionals: true, options: { environment: { type: "string", default: defaultEnvironment }, help: { type: "boolean" }, auth: { type: "string" }, client: { type: "string" }, profile: { type: "string" }, token: { type: "boolean" }, "skip-login": { type: "boolean" } } });
   } catch {
-    throw error2("INVALID_ARGUMENTS", "\u7528\u6CD5\uFF1Alatcraft connect [--auth oauth|token] [--client workbuddy] [--environment test]\u3002Token \u53EA\u80FD\u5728\u63D0\u793A\u540E\u8F93\u5165\u3002");
+    throw error2("INVALID_ARGUMENTS", help + "Token \u53EA\u80FD\u5728\u63D0\u793A\u540E\u8F93\u5165\uFF0C\u4E0D\u80FD\u653E\u5728\u547D\u4EE4\u53C2\u6570\u4E2D\u3002");
   }
   if (args.values.help) {
-    (io.output ?? process.stdout).write("latcraft connect [--auth oauth|token] [--client workbuddy] [--environment test]\nlatcraft files allow <folder> [--environment test]\nlatcraft files revoke <folder> [--environment test]\n");
+    (io.output ?? process.stdout).write(help);
     return;
   }
+  const { values, positionals } = args;
+  const environment = environmentName(values.environment);
+  if (values.client && positionals[0] !== "connect") validateClient(values.client);
+  if (values.auth && !["oauth", "token"].includes(values.auth)) throw error2("INVALID_AUTH", "\u8BF7\u9009\u62E9 --auth oauth \u6216 --auth token\u3002");
+  if (values.token && values.auth || values["skip-login"] && positionals[0] !== "install" || positionals[0] === "install" && values.profile) throw error2("INVALID_ARGUMENTS", help);
   if (args.positionals.length === 3 && args.positionals[0] === "files" && ["allow", "revoke"].includes(args.positionals[1])) {
+    if (values.token || values.auth) throw error2("INVALID_ARGUMENTS", help);
     await configureFiles(args.positionals[1], args.positionals[2], args.values.environment, io);
     return;
   }
-  if (args.positionals.length !== 1 || args.positionals[0] !== "connect") throw error2("INVALID_ARGUMENTS", "\u7528\u6CD5\uFF1Alatcraft connect [--auth oauth|token] [--client workbuddy] [--environment test]");
-  await connect(args.values.environment, { ...io, auth: args.values.auth, client: args.values.client, profile: args.values.profile });
+  if (positionals.length !== 1 || !["install", "login", "connect"].includes(positionals[0])) throw error2("INVALID_ARGUMENTS", help);
+  const login = io.connect ?? connect;
+  if (positionals[0] === "install") {
+    const result = await install(environment, { ...io, client: values.client });
+    if (!result.installed || values["skip-login"]) return;
+    let auth2 = values.token ? "token" : values.auth;
+    const saved = !auth2 && await (io.readConnection ?? readConnection)(environment, { client: result.client });
+    if (saved && (saved.authType === "token" || saved.refreshState === "ready")) {
+      ;
+      (io.output ?? process.stdout).write("\u5DF2\u4FDD\u7559\u8BE5\u5BA2\u6237\u7AEF\u539F\u6709\u7684\u8FDE\u63A5\u914D\u7F6E\u3002\u8BF7\u91CD\u65B0\u52A0\u8F7D\u5BA2\u6237\u7AEF\u540E\u4F7F\u7528\uFF1B\u9700\u8981\u91CD\u65B0\u6388\u6743\u65F6\u8FD0\u884C login\u3002\n");
+      return;
+    }
+    if (!auth2) {
+      const answer = await (io.question ?? question)("\u73B0\u5728\u8FDE\u63A5\uFF1A1 \u6D4F\u89C8\u5668\u767B\u5F55\uFF08\u9ED8\u8BA4\uFF09 / 2 Agent Token / 3 \u7A0D\u540E\uFF1A", io);
+      if (answer === "3") return;
+      if (!["", "1", "2"].includes(answer)) throw error2("CANCELLED", "\u8FDE\u63A5\u5DF2\u53D6\u6D88\uFF0C\u63D2\u4EF6\u5DF2\u4FDD\u7559\u3002");
+      auth2 = answer === "2" ? "token" : "oauth";
+    }
+    await login(environment, { ...io, client: result.client, auth: auth2 });
+    return;
+  }
+  const client = positionals[0] === "login" ? await selectClient(values.client, environment, io) : values.client;
+  if (client === "dsh") throw error2("NATIVE_AUTH", "\u8BF7\u5728 DSH \u7684 LatCraft \u63D2\u4EF6\u4E2D\u767B\u5F55\u6216\u586B\u5199 Token\uFF1BDSH \u539F\u751F\u8FDE\u63A5\u7531\u5BBF\u4E3B\u7BA1\u7406\u3002");
+  await login(environment, { ...io, auth: values.token ? "token" : values.auth ?? (positionals[0] === "login" ? "oauth" : void 0), client, profile: values.profile });
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(await realpath2(process.argv[1])).href) {
   try {
     await main(process.argv.slice(2));
   } catch (failure3) {

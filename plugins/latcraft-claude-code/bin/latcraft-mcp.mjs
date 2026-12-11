@@ -40927,6 +40927,7 @@ var package_default = {
     node: ">=22"
   },
   bin: {
+    "latcraft-client": "dist/latcraft.mjs",
     "latcraft-mcp": "dist/latcraft-mcp.mjs",
     latcraft: "dist/latcraft.mjs"
   },

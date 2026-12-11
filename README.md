@@ -10,52 +10,38 @@ Create and run your LatCraft agents and workflows from your AI assistant.
 
 [使用手册](https://docs-test.tokenlat.com/agent-access/connect.html) · [English guide](https://docs-test.tokenlat.com/en/agent-access/connect.html) · [开始第一个任务](https://docs-test.tokenlat.com/agent-access/use.html)
 
-> **测试候选 1.1.0-beta.2** · 默认连接测试工坊；不连接生产环境。
+> **测试候选 1.1.0-beta.3** · 默认连接测试工坊；不连接生产环境。
 
 ## 安装
 
-展开你使用的客户端，查看安装指令。通用插件需要 **Node.js 22+**，安装无需 npm 账户。DSH 使用下方原生插件。
-
-先通过 npm 下载完整插件：
+需要 **Node.js 22+**，安装无需 npm 账户。一条命令选择客户端，安装后继续登录：
 
 ```sh
-npm install --prefix ./latcraft-npm --no-save --package-lock=false @tokenlat/latcraft-client@1.1.0-beta.2
-cd latcraft-npm/node_modules/@tokenlat/latcraft-client
+npx @tokenlat/latcraft-client@beta install
 ```
 
-请保留这个目录，再按下方客户端步骤安装并连接。
+浏览器登录会打开授权页；选择 Agent Token 时，在终端隐藏输入框粘贴一次。已有连接会保留，不用手动复制目录或进入 node_modules。
 
 <details>
 <summary><strong>DeepSeek Harness · DSH</strong></summary>
 
-在 **插件 → 添加插件** 中填写 [DSH 安装页](https://docs-test.tokenlat.com/agent-access/dsh/install.html) 提供的带版本 npm 包名，安装并启用 LatCraft。桌面端无需额外安装 Node.js；工作空间、项目引用和运行回执随原生插件提供。
+在 **插件 → 添加插件** 填写 `@tokenlat/dsh-latcraft@beta`，安装并启用。DSH 保留工作空间、项目引用及后台观察，无需通用客户端。
 
-测试包：`@tokenlat/dsh-latcraft@1.1.0-beta.2`。Web 端在运行 DSH 的设备执行：
+- **0.2.3**：浏览器登录；或在 **包含的组件 → 配置 LatCraft** 选择 Agent Token 并保存，再到连接设置填写。
+- **0.2.2-rc.5**：使用 Agent Token。
 
-```sh
-dsh plugin --profile web add @tokenlat/dsh-latcraft@1.1.0-beta.2
-```
-
-
-- **DSH 0.2.3**：默认浏览器 OAuth。切换 Token：**包含的组件 → 配置 LatCraft → Agent Token → 保存**，再打开侧栏完成连接。
-- **DSH 0.2.2-rc.5**：使用 Agent Token；无需升级宿主才能接入。
-
-[连接步骤](https://docs-test.tokenlat.com/agent-access/dsh/connect.html)
+[完整教程](https://docs-test.tokenlat.com/agent-access/dsh.html)
 
 </details>
 
 <details>
 <summary><strong>WorkBuddy</strong></summary>
 
-打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**，选择 npm 包目录，安装 **latcraft**。
-
-在 npm 包目录的终端连接：
-
 ```sh
-node plugins/latcraft/bin/latcraft.mjs connect --client workbuddy
+npx @tokenlat/latcraft-client@beta install --client workbuddy
 ```
 
-选择浏览器登录或 Agent Token。更新插件后，请完整退出并重新打开 WorkBuddy。
+按终端提示，在 WorkBuddy 套件中添加显示的市场目录并安装 latcraft，再回到终端继续连接。已有市场仅在来源与显示目录一致时刷新；旧来源需在宿主中移除后添加新目录。更新后完整退出并重新打开 WorkBuddy。
 
 [完整教程](https://docs-test.tokenlat.com/agent-access/workbuddy.html)
 
@@ -64,15 +50,11 @@ node plugins/latcraft/bin/latcraft.mjs connect --client workbuddy
 <details>
 <summary><strong>Codex</strong></summary>
 
-在 npm 包目录运行：
-
 ```sh
-codex plugin marketplace add .
-codex plugin add latcraft@latcraft
-node plugins/latcraft-codex/bin/latcraft.mjs connect --client codex
+npx @tokenlat/latcraft-client@beta install --client codex
 ```
 
-选择浏览器登录或 Agent Token，再重新加载插件或开始新对话。卸载使用 Codex 自带的插件管理；Windows 上先关闭使用插件的对话。
+自动调用官方 Codex CLI 注册市场并安装，请确保终端能运行 codex。完成后重新加载插件或开始新对话。禁用和卸载使用宿主插件管理。
 
 [完整教程](https://docs-test.tokenlat.com/agent-access/codex.html)
 
@@ -81,13 +63,11 @@ node plugins/latcraft-codex/bin/latcraft.mjs connect --client codex
 <details>
 <summary><strong>Cursor</strong></summary>
 
-将 npm 包内的 `plugins/latcraft-cursor` 文件夹复制为 `~/.cursor/plugins/local/latcraft`（Windows：`%USERPROFILE%\.cursor\plugins\local\latcraft`），重启客户端或执行 **Developer: Reload Window**，在 **Customize** 确认 LatCraft 的 Skill 和 MCP 已加载。已有同名市场插件时，先用宿主插件管理移除旧副本，避免重复加载。
-
 ```sh
-node plugins/latcraft-cursor/bin/latcraft.mjs connect --client cursor
+npx @tokenlat/latcraft-client@beta install --client cursor
 ```
 
-选择浏览器登录或 Agent Token。
+自动安装到官方本地插件目录。完成后重启或执行 Developer: Reload Window；已有同名市场副本时先用宿主移除，避免重复加载。
 
 [完整教程](https://docs-test.tokenlat.com/agent-access/cursor.html)
 
@@ -96,18 +76,11 @@ node plugins/latcraft-cursor/bin/latcraft.mjs connect --client cursor
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-在 Claude Code 中添加市场并安装；将路径替换为 npm 包的绝对路径：
-
-```text
-/plugin marketplace add <npm-package-path>
-/plugin install latcraft@latcraft
-```
-
-然后在 npm 包目录的终端连接，选择浏览器登录或 Agent Token：
-
 ```sh
-node plugins/latcraft-claude-code/bin/latcraft.mjs connect --client claude-code
+npx @tokenlat/latcraft-client@beta install --client claude-code
 ```
+
+自动调用官方 Claude CLI 安装，请确保终端能运行 claude。完成后重新加载插件或开始新会话。
 
 [完整教程](https://docs-test.tokenlat.com/agent-access/claude-code.html)
 
@@ -116,30 +89,29 @@ node plugins/latcraft-claude-code/bin/latcraft.mjs connect --client claude-code
 <details>
 <summary><strong>Antigravity</strong></summary>
 
-**App / 独立 IDE**：将 `plugins/latcraft-antigravity` 复制为项目的 `.agents/plugins/latcraft`，或全局目录 `~/.gemini/config/plugins/latcraft`。
-
-**CLI**：在 npm 包目录运行：
-
 ```sh
-agy plugin install ./plugins/latcraft-antigravity
+npx @tokenlat/latcraft-client@beta install --client antigravity
 ```
 
-两种产品形态均在 npm 包目录运行连接命令，选择浏览器登录或 Agent Token：
-
-```sh
-node plugins/latcraft-antigravity/bin/latcraft.mjs connect --client antigravity
-```
+选择 App / IDE 或 CLI。App / IDE 使用官方全局目录，CLI 调用 agy plugin install；CLI 需能运行 agy。
 
 [完整教程](https://docs-test.tokenlat.com/agent-access/antigravity.html)
 
 </details>
 
-## 选择登录方式
+## 单独登录或更换连接
 
-- **浏览器登录（OAuth）**：在 TokenLat 页面登录并授权。不需要创建 Token 或填写 Client ID；授权有效时由客户端自动续期。
-- **Agent Token**：在工坊 **账户设置 → Agent Token** 创建，再粘贴到插件表单或终端隐藏输入框。不要发送到 AI 聊天。
+安装时已连接，无需重复执行。需要时，下面任选一种：
 
-通用客户端的连接命令可添加 `--auth oauth` 或 `--auth token`。业务和文件上传共用一次连接，同一枚 Agent Token 也可用于多个客户端。模型 API Key 仍用于模型调用和计费，插件安装无需另建 PAT。
+```sh
+npx @tokenlat/latcraft-client@beta login
+```
+
+```sh
+npx @tokenlat/latcraft-client@beta login --token
+```
+
+命令沿用上次安装选择的客户端；切换时加 `--client codex` 等参数。OAuth 不要求创建 Token 或填写 Client ID。Agent Token 在工坊 **账户设置 → Agent Token** 创建或复制，只在提示后粘贴，不放进命令或聊天。DSH 使用原生插件连接入口。
 
 ## 开始使用
 
@@ -161,6 +133,6 @@ npm 是插件的下载入口，包含客户端清单、Skill、连接程序和 T
 
 DSH、WorkBuddy、Codex 已有真实业务验收记录；各版本与未结项见[客户端教程](https://docs-test.tokenlat.com/agent-access/connect.html)。Cursor、Claude Code、Antigravity 的完整实机验收延期，提供安装方式不等于宣称全部实机通过。
 
-Environment: **test** · Shared client: **1.1.0-beta.2**. DSH native package version is shown on its download page.
+Environment: **test** · Shared client: **1.1.0-beta.3**. DSH native package version is shown on its download page.
 
 [Apache-2.0](LICENSE)
