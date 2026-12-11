@@ -41174,6 +41174,7 @@ async function authorizedUploadRoots(environment) {
   const explicit = process.env[UPLOAD_ROOTS_ENV];
   if (explicit !== void 0) return uploadRoots(explicit);
   const roots = [];
+  let invalidGrant = false;
   for (const grant of (await grants(environment)).filter((record2) => record2.allowed)) {
     try {
       if (!grant.directory || !grant.ino || !grant.dev) throw new Error();
@@ -41181,9 +41182,10 @@ async function authorizedUploadRoots(environment) {
       if (directory !== grant.directory || !info.isDirectory() || String(info.dev) !== grant.dev || String(info.ino) !== grant.ino) throw new Error();
       roots.push({ selected: grant.selected, directory, info });
     } catch {
-      throw new LatCraftError("An upload directory changed or needs renewed permission. Authorize that folder again before uploading.");
+      invalidGrant = true;
     }
   }
+  if (!roots.length && invalidGrant) throw new LatCraftError("An upload directory changed or needs renewed permission. Authorize that folder again before uploading.");
   return roots;
 }
 

@@ -10,7 +10,7 @@ Create and run your LatCraft agents and workflows from your AI assistant.
 
 [使用手册](https://docs-test.tokenlat.com/agent-access/connect.html) · [English guide](https://docs-test.tokenlat.com/en/agent-access/connect.html) · [开始第一个任务](https://docs-test.tokenlat.com/agent-access/use.html)
 
-> **测试候选 1.1.0-beta.1** · 默认连接测试工坊；不连接生产环境。
+> **测试候选 1.1.0-beta.2** · 默认连接测试工坊；不连接生产环境。
 
 ## 安装
 
@@ -19,7 +19,7 @@ Create and run your LatCraft agents and workflows from your AI assistant.
 先通过 npm 下载完整插件：
 
 ```sh
-npm install --prefix ./latcraft-npm --no-save --package-lock=false @tokenlat/latcraft-client@1.1.0-beta.1
+npm install --prefix ./latcraft-npm --no-save --package-lock=false @tokenlat/latcraft-client@1.1.0-beta.2
 cd latcraft-npm/node_modules/@tokenlat/latcraft-client
 ```
 
@@ -30,14 +30,14 @@ cd latcraft-npm/node_modules/@tokenlat/latcraft-client
 
 在 **插件 → 添加插件** 中填写 [DSH 安装页](https://docs-test.tokenlat.com/agent-access/dsh/install.html) 提供的带版本 npm 包名，安装并启用 LatCraft。桌面端无需额外安装 Node.js；工作空间、项目引用和运行回执随原生插件提供。
 
-测试包：`@tokenlat/dsh-latcraft@1.1.0-beta.1`。Web 端在运行 DSH 的设备执行：
+测试包：`@tokenlat/dsh-latcraft@1.1.0-beta.2`。Web 端在运行 DSH 的设备执行：
 
 ```sh
-dsh plugin --profile web add @tokenlat/dsh-latcraft@1.1.0-beta.1
+dsh plugin --profile web add @tokenlat/dsh-latcraft@1.1.0-beta.2
 ```
 
 
-- **DSH 0.2.3**：选择 OAuth 浏览器授权，或使用 Agent Token。
+- **DSH 0.2.3**：默认浏览器 OAuth。切换 Token：**包含的组件 → 配置 LatCraft → Agent Token → 保存**，再打开侧栏完成连接。
 - **DSH 0.2.2-rc.5**：使用 Agent Token；无需升级宿主才能接入。
 
 [连接步骤](https://docs-test.tokenlat.com/agent-access/dsh/connect.html)
@@ -159,8 +159,8 @@ npm 是插件的下载入口，包含客户端清单、Skill、连接程序和 T
 
 ## 测试范围
 
-DSH、WorkBuddy、Codex 已有真实业务验收记录；各版本与未结项见[客户端教程](https://docs-test.tokenlat.com/agent-access/connect.html)。Cursor、Claude Code、Antigravity 的完整实机验收延期，提供安装方式不等于宣称全部实机通过。DSH 曾出现一次提交前异常，未重复出现，保留记录。
+DSH、WorkBuddy、Codex 已有真实业务验收记录；各版本与未结项见[客户端教程](https://docs-test.tokenlat.com/agent-access/connect.html)。Cursor、Claude Code、Antigravity 的完整实机验收延期，提供安装方式不等于宣称全部实机通过。
 
-Environment: **test** · Shared client: **1.1.0-beta.1**. DSH native package version is shown on its download page.
+Environment: **test** · Shared client: **1.1.0-beta.2**. DSH native package version is shown on its download page.
 
 [Apache-2.0](LICENSE)
