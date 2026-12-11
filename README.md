@@ -10,7 +10,7 @@ Create and run your LatCraft agents and workflows from your AI assistant.
 
 [使用手册](https://docs-test.tokenlat.com/agent-access/connect.html) · [English guide](https://docs-test.tokenlat.com/en/agent-access/connect.html) · [开始第一个任务](https://docs-test.tokenlat.com/agent-access/use.html)
 
-> **测试候选 1.1.0-beta.1** · 默认连接测试工坊。npm beta 尚未发布；目前请使用下方仓库或安装包入口。
+> **测试候选 1.1.0-beta.1** · 默认连接测试工坊；不连接生产环境。
 
 ## 安装
 
@@ -146,7 +146,16 @@ node plugins/latcraft-antigravity/bin/latcraft.mjs connect --client antigravity
 
 这个仓库是插件的公开安装入口：包含客户端清单、Skill、连接程序和 TL 图标。npm 用于分发同一套客户端与插件文件；各助手仍按自己的原生插件机制安装，不会因为执行 npm 命令就自动完成所有宿主安装。
 
-日常测试使用 tgz，公开 npm 安装验收使用 **beta 版本与 beta 标签**；正式版本仅在生产发布获批后提供。npm 上架并完成安装验证后，这里会补上对应的可执行命令，仓库继续保留。
+日常测试使用 tgz，公开 npm 安装验收使用 **beta 版本与 beta 标签**；正式版本仅在生产发布获批后提供，仓库继续保留。
+
+也可用 npm 下载本页版本的完整插件文件：
+
+```sh
+npm install --prefix ./latcraft-npm --no-save --package-lock=false @tokenlat/latcraft-client@1.1.0-beta.1
+cd latcraft-npm/node_modules/@tokenlat/latcraft-client
+```
+
+随后按上方客户端步骤添加市场或安装目录，并选择 OAuth 或 Agent Token。此目录需要保留，不能在安装后当作临时文件删除。Cursor 的本地仓库入口仍使用 Git 克隆；DSH 仍使用原生安装包。
 
 ## 测试范围
 
