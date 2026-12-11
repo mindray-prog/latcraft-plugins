@@ -40918,6 +40918,7 @@ var StdioServerTransport = class {
 // package.json
 var package_default = {
   name: "@tokenlat/latcraft-client",
+  private: true,
   version: "1.1.0",
   description: "LatCraft MCP stdio bridge and Agent installation configurations",
   license: "Apache-2.0",
