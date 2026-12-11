@@ -14,19 +14,28 @@ Create and run your LatCraft agents and workflows from your AI assistant.
 
 ## 安装
 
-展开你使用的客户端，查看安装指令。通用插件需要 **Node.js 22+** 和 Git；DSH 使用原生安装包。
+展开你使用的客户端，查看安装指令。通用插件需要 **Node.js 22+**，安装无需 npm 账户。DSH 使用下方原生插件。
 
-除 DSH 外，先下载一次插件仓库：
+先通过 npm 下载完整插件：
 
 ```sh
-git clone --branch test --single-branch https://github.com/mindray-prog/latcraft-plugins.git
-cd latcraft-plugins
+npm install --prefix ./latcraft-npm --no-save --package-lock=false @tokenlat/latcraft-client@1.1.0-beta.1
+cd latcraft-npm/node_modules/@tokenlat/latcraft-client
 ```
+
+请保留这个目录，再按下方客户端步骤安装并连接。
 
 <details>
 <summary><strong>DeepSeek Harness · DSH</strong></summary>
 
-从[DSH 安装页](https://docs-test.tokenlat.com/agent-access/dsh/install.html)下载原生插件包，在 **插件 → 添加插件** 中安装并启用 LatCraft。工作空间、项目引用和运行回执随插件提供。
+在 **插件 → 添加插件** 中填写 [DSH 安装页](https://docs-test.tokenlat.com/agent-access/dsh/install.html) 提供的带版本 npm 包名，安装并启用 LatCraft。桌面端无需额外安装 Node.js；工作空间、项目引用和运行回执随原生插件提供。
+
+测试包：`@tokenlat/dsh-latcraft@1.1.0-beta.1`。Web 端在运行 DSH 的设备执行：
+
+```sh
+dsh plugin --profile web add @tokenlat/dsh-latcraft@1.1.0-beta.1
+```
+
 
 - **DSH 0.2.3**：选择 OAuth 浏览器授权，或使用 Agent Token。
 - **DSH 0.2.2-rc.5**：使用 Agent Token；无需升级宿主才能接入。
@@ -38,9 +47,9 @@ cd latcraft-plugins
 <details>
 <summary><strong>WorkBuddy</strong></summary>
 
-打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**，选择下载的仓库根目录，安装 **latcraft**。
+打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**，选择 npm 包目录，安装 **latcraft**。
 
-在仓库根目录的终端连接：
+在 npm 包目录的终端连接：
 
 ```sh
 node plugins/latcraft/bin/latcraft.mjs connect --client workbuddy
@@ -55,7 +64,7 @@ node plugins/latcraft/bin/latcraft.mjs connect --client workbuddy
 <details>
 <summary><strong>Codex</strong></summary>
 
-在仓库根目录运行：
+在 npm 包目录运行：
 
 ```sh
 codex plugin marketplace add .
@@ -72,7 +81,7 @@ node plugins/latcraft-codex/bin/latcraft.mjs connect --client codex
 <details>
 <summary><strong>Cursor</strong></summary>
 
-打开 **Customize → Manage → Plugins → Add → From Local Repository**，选择仓库根目录，安装 **latcraft**。使用 Git 克隆的目录，不要移除 Git 元数据。
+将 npm 包内的 `plugins/latcraft-cursor` 文件夹复制为 `~/.cursor/plugins/local/latcraft`（Windows：`%USERPROFILE%\.cursor\plugins\local\latcraft`），重启客户端或执行 **Developer: Reload Window**，在 **Customize** 确认 LatCraft 的 Skill 和 MCP 已加载。已有同名市场插件时，先用宿主插件管理移除旧副本，避免重复加载。
 
 ```sh
 node plugins/latcraft-cursor/bin/latcraft.mjs connect --client cursor
@@ -87,14 +96,14 @@ node plugins/latcraft-cursor/bin/latcraft.mjs connect --client cursor
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-在 Claude Code 中添加市场并安装；将路径替换为仓库的绝对路径：
+在 Claude Code 中添加市场并安装；将路径替换为 npm 包的绝对路径：
 
 ```text
-/plugin marketplace add <repository-path>
+/plugin marketplace add <npm-package-path>
 /plugin install latcraft@latcraft
 ```
 
-然后在仓库根目录的终端连接，选择浏览器登录或 Agent Token：
+然后在 npm 包目录的终端连接，选择浏览器登录或 Agent Token：
 
 ```sh
 node plugins/latcraft-claude-code/bin/latcraft.mjs connect --client claude-code
@@ -109,13 +118,13 @@ node plugins/latcraft-claude-code/bin/latcraft.mjs connect --client claude-code
 
 **App / 独立 IDE**：将 `plugins/latcraft-antigravity` 复制为项目的 `.agents/plugins/latcraft`，或全局目录 `~/.gemini/config/plugins/latcraft`。
 
-**CLI**：在仓库根目录运行：
+**CLI**：在 npm 包目录运行：
 
 ```sh
 agy plugin install ./plugins/latcraft-antigravity
 ```
 
-两种产品形态均在下载仓库根目录运行连接命令，选择浏览器登录或 Agent Token：
+两种产品形态均在 npm 包目录运行连接命令，选择浏览器登录或 Agent Token：
 
 ```sh
 node plugins/latcraft-antigravity/bin/latcraft.mjs connect --client antigravity
@@ -144,18 +153,9 @@ node plugins/latcraft-antigravity/bin/latcraft.mjs connect --client antigravity
 
 ## npm 与这个仓库
 
-这个仓库是插件的公开安装入口：包含客户端清单、Skill、连接程序和 TL 图标。npm 用于分发同一套客户端与插件文件；各助手仍按自己的原生插件机制安装，不会因为执行 npm 命令就自动完成所有宿主安装。
+npm 是插件的下载入口，包含客户端清单、Skill、连接程序和 TL 图标。下载后按上方客户端步骤完成原生安装。这个公开仓库保留安装说明和分发文件，使用插件无需克隆仓库。
 
-日常测试使用 tgz，公开 npm 安装验收使用 **beta 版本与 beta 标签**；正式版本仅在生产发布获批后提供，仓库继续保留。
-
-也可用 npm 下载本页版本的完整插件文件：
-
-```sh
-npm install --prefix ./latcraft-npm --no-save --package-lock=false @tokenlat/latcraft-client@1.1.0-beta.1
-cd latcraft-npm/node_modules/@tokenlat/latcraft-client
-```
-
-随后按上方客户端步骤添加市场或安装目录，并选择 OAuth 或 Agent Token。此目录需要保留，不能在安装后当作临时文件删除。Cursor 的本地仓库入口仍使用 Git 克隆；DSH 仍使用原生安装包。
+日常测试使用 tgz，公开 npm 安装验收使用 **beta 版本**；正式版本仅在生产发布获批后提供。
 
 ## 测试范围
 
