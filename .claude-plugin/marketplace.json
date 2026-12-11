@@ -1,0 +1,13 @@
+{
+  "name": "latcraft",
+  "owner": {
+    "name": "TokenLat"
+  },
+  "plugins": [
+    {
+      "name": "latcraft",
+      "source": "./plugins/latcraft-claude-code",
+      "description": "Create, edit and run your LatCraft projects."
+    }
+  ]
+}

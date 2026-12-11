@@ -1,0 +1,13 @@
+{
+  "name": "latcraft-workbuddy",
+  "owner": {
+    "name": "TokenLat"
+  },
+  "plugins": [
+    {
+      "name": "latcraft",
+      "source": "./plugins/latcraft",
+      "description": "Create, edit and run your LatCraft projects."
+    }
+  ]
+}

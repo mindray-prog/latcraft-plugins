@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "latcraft": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/latcraft-mcp.mjs",
+        "--client",
+        "antigravity"
+      ]
+    }
+  }
+}

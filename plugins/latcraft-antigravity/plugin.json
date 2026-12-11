@@ -1,0 +1,11 @@
+{
+  "name": "latcraft",
+  "version": "1.1.0-test.7",
+  "description": "Create, edit and run your LatCraft projects.",
+  "author": {
+    "name": "TokenLat"
+  },
+  "license": "Apache-2.0",
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "displayName": "LatCraft"
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "latcraft": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/latcraft-mcp.mjs",
+        "--client",
+        "claude-code"
+      ]
+    }
+  }
+}
